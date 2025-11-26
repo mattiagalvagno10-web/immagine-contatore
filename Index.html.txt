@@ -1,0 +1,26 @@
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Immagine con contatore</title>
+<style>
+  body { text-align: center; font-family: Arial, sans-serif; }
+  img { max-width: 90%; margin-top: 20px; }
+  .counter { margin-top: 10px; font-size: 18px; color: #333; }
+</style>
+</head>
+<body>
+  image.png
+  <div class="counter">Visualizzazioni: <span id="count">0</span></div>
+
+  <script>
+    fetch('https://api.countapi.xyz/hit/mattiagalvagno10-web.github.io/immagine-contatore')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('count').innerText = data.value;
+      });
+  </script>
+</body>
+</html>
